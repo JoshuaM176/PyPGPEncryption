@@ -17,6 +17,7 @@ typedef struct {
 	PyObject_HEAD
 	FILE* file;
 	FILE* keyfile;
+	char* mode;
 	char* passphrase;
 	char* buffer;
 } PGPFile;
@@ -44,10 +45,15 @@ PGPFile_new(PyTypeObject *type, PyObject *args, PyObject *kwds)
 }
 
 static int
-PGPFile_init(PyObject* op, PyObject *args)
+PGPFile_init(PyObject* op, PyObject *args, PyObject* kwds)
 {
-    PGPFile* self = (PGPFile*)op;
-	//TODO
+	PGPFile* self = (PGPFile*)op;
+	char* kwlist[] = {"file", "keyfile", "mode", "passphrase", "buffer_size", NULL};
+	const char* filepath; const char* keyfile; PyObject* mode; const char* passphrase; const size_t buffer_size;
+	if(!PyArg_ParseTupleAndKeywords(args, kwds, "ccU|ci", kwlist);){return NULL;}
+	self->file = fopen(filepath,mode);
+	self->keyfile = fopen(keypath,"rb");
+	self->buffer = (char*)malloc(buffer_size);
     return 0;
 }
 
